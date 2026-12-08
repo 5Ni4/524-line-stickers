@@ -355,19 +355,35 @@ body.theme--524 {
   list-style: none;
 }
 
-.theme--524 .talk-examples h3 {
-  margin: 0 0 8px;
-  font: 750 15px/1.5 var(--sans);
+.talk-examples > li {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
 }
-
-.talk-examples a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  color: var(--accent-dark);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.talk-sticker-link {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: clamp(60px, 7.5vw, 92px);
+  aspect-ratio: 1;
+  border-radius: 12px;
+  transform: rotate(9deg);
+}
+.talk-sticker-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter:
+    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+    drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 0 #fff)
+    drop-shadow(0 4px 4px #21342b40);
+}
+@media (hover: hover) {
+  .talk-sticker-link:hover { transform: rotate(3deg) scale(1.08); }
 }
 
 .talk-phone {
@@ -413,6 +429,7 @@ body.theme--524 {
     gap: 8px;
     max-width: 340px;
     margin-inline: auto;
+    margin-bottom: 14px;
   }
   .talk-example-switcher button {
     flex: 1 0 auto;
