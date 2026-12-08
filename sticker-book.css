@@ -54,7 +54,7 @@ body.theme--524 {
   white-space: nowrap;
 }
 .store-link { gap: 8px; color: var(--accent-dark); }
-.store-link span, .ink-button span, .text-link span { font: 500 17px/1 var(--latin); }
+.store-link span { font: 500 17px/1 var(--latin); }
 
 .book-hero {
   --heading-ja: "Dela Gothic One", var(--stamp-type);
@@ -103,12 +103,6 @@ body.theme--524 {
   background: var(--lemon); color: var(--ink); font-size: .92em; line-height: 1;
 }
 .cover-intro { margin: 9px 0 19px; font-size: clamp(13px, 1.12vw, 16px); line-height: 1.9; }
-.cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 2px 3px 5px 0; }
-.ink-button {
-  display: inline-flex; align-items: center; justify-content: space-between; gap: 14px;
-  min-height: 42px; border: 1.5px solid var(--ink); border-radius: 8px;
-  padding: 8px 19px; background: var(--ink); box-shadow: 3px 3px 0 var(--mandarin); color: white; font-size: 14px; font-weight: 750; }
-.text-link { color: var(--accent-dark); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; font-weight: 750; text-decoration: underline; text-underline-offset: 5px; }
 .cover-art { position: relative; isolation: isolate; display: grid; place-items: center; width: 100%; aspect-ratio: 1.16; }
 .cover-art::before, .cover-art::after { content: ""; position: absolute; pointer-events: none; }
 .cover-art::before {
@@ -186,15 +180,6 @@ body.theme--524 {
   .hero-face { border-width: 3px; }
   .loose-sticker { left: 3%; width: 20%; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ink-button { transition: transform .18s ease-out, box-shadow .18s; }
-  .text-link span { transition: transform .18s ease-out; }
-  .ink-button:active { transform: translate(2px, 2px); box-shadow: none; }
-  @media (hover: hover) {
-    .text-link:hover span { transform: translateX(4px); }
-  }
-}
-
 .theme--524 .stamp-section { padding-block: clamp(38px, 5vw, 69px); }
 .stamp-section__head {
   display: flex;
@@ -268,7 +253,7 @@ body.theme--524 {
 .theme--524 :focus-visible { outline: 2px solid #995828; outline-offset: 3px; }
 
 @media (hover: hover) {
-  .book-nav a:hover, .text-link:hover, .store-link:hover, .book-footer a:hover,
+  .book-nav a:hover, .store-link:hover, .book-footer a:hover,
   .stamp-product a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
   .stamp-product a:hover { border-color: var(--accent); box-shadow: none; }
 }
