@@ -289,6 +289,17 @@ body.theme--524 {
   font: 750 clamp(13px, 1.15vw, 15px)/1.58 var(--sans);
   text-wrap: unset;
 }
+#stickers .stamp-products { row-gap: 12px; }
+#stickers .stamp-product a { padding-bottom: 0; }
+#stickers .stamp-product__art {
+  aspect-ratio: auto;
+  padding-block: 10px;
+}
+#stickers .stamp-product__body {
+  position: relative;
+  inset: auto;
+  margin: 6px auto 0;
+}
 .stamp-about { display: flex; align-items: center; gap: clamp(16px, 3.5vw, 42px); }
 .about-portrait {
   flex: none;
