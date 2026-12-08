@@ -116,3 +116,22 @@ document.addEventListener("click", event => {
     link.classList.add("is-revealed");
   }
 });
+
+(() => {
+  const section = document.querySelector("#talk-examples");
+  const buttons = [...section.querySelectorAll(".talk-example-switcher button")];
+  const examples = buttons.map(button => document.getElementById(button.getAttribute("aria-controls")));
+  if (!buttons.length || examples.some(example => !example)) return;
+
+  function select(index) {
+    section.dataset.activeExample = examples[index].id;
+    buttons.forEach((button, position) => {
+      const selected = position === index;
+      button.setAttribute("aria-pressed", String(selected));
+      examples[position].classList.toggle("is-current", selected);
+    });
+  }
+
+  buttons.forEach((button, index) => button.addEventListener("click", () => select(index)));
+  select(0);
+})();

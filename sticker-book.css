@@ -404,7 +404,30 @@ body.theme--524 {
   height: auto;
 }
 
+.talk-example-switcher { display: none; }
+
 @media (max-width: 720px) {
+  #talk-examples[data-active-example] .talk-example-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 340px;
+    margin-inline: auto;
+  }
+  .talk-example-switcher button {
+    flex: 1 0 auto;
+    min-height: 44px;
+    padding: 6px 9px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--cream);
+    font: inherit;
+    font-weight: 750;
+    cursor: pointer;
+  }
+  .talk-example-switcher button[aria-pressed="true"] { background: var(--stamp-blue); }
+  #talk-examples[data-active-example] .talk-examples > li:not(.is-current) { display: none; }
   .talk-examples {
     grid-template-columns: minmax(0, 1fr);
     max-width: 393px;

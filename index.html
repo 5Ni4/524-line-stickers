@@ -28,9 +28,9 @@
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="preload" href="fonts/archivo-black.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="sticker-book.css?v=talk-phones">
+  <link rel="stylesheet" href="sticker-book.css?v=talk-switcher">
   <script src="assets/site.js?v=pocket-1" defer></script>
-  <script src="sticker-book.js?v=sticker-bubbles" defer></script>
+  <script src="sticker-book.js?v=talk-switcher" defer></script>
 </head>
 <body class="sample-page theme--524">
   <a class="skip-link" href="#main">本文へ移動</a>
@@ -256,20 +256,25 @@
       <header class="stamp-section__head">
         <h2 class="section-title" id="talk-examples-title">つかいかた</h2>
       </header>
+      <div class="talk-example-switcher" role="group" aria-label="トーク例を切り替える">
+        <button type="button" aria-controls="talk-bakery" aria-pressed="true">パン屋</button>
+        <button type="button" aria-controls="talk-ukkari" aria-pressed="false">うっかり</button>
+        <button type="button" aria-controls="talk-onigiri" aria-pressed="false">おにぎり</button>
+      </div>
       <ul class="talk-examples">
-        <li>
+        <li id="talk-bakery">
           <h3><a href="https://store.line.me/emojishop/product/6b0398e6d4e8f15696626caf/ja">524のパン屋さん <span aria-hidden="true">↗</span></a></h3>
           <div class="talk-phone">
             <img src="talk-examples/bakery.jpg" alt="たい焼きやクロワッサンの絵文字を送ると「おいしそうww」。カレーパンには「飯テロかも…」。" width="786" height="1106" loading="lazy" decoding="async">
           </div>
         </li>
-        <li>
+        <li id="talk-ukkari">
           <h3><a href="https://store.line.me/stickershop/product/37076216/ja">524のうっかり日常 <span aria-hidden="true">↗</span></a></h3>
           <div class="talk-phone talk-phone--night">
             <img src="talk-examples/ukkari.jpg" alt="夜空のトーク画面に「片方どこ？」「寝坊した」「時間まちがえた」「予定かぶった」のスタンプ。" width="786" height="820" loading="lazy" decoding="async">
           </div>
         </li>
-        <li>
+        <li id="talk-onigiri">
           <h3><a href="https://store.line.me/emojishop/product/6ad57dec2f267e0be6bd3a11/ja">524のおにぎり屋さん <span aria-hidden="true">↗</span></a></h3>
           <div class="talk-phone">
             <img src="talk-examples/onigiri.jpg" alt="おにぎりの絵文字を並べて「にぎにぎ」と送ると「かわいいw」と返ってきたトーク。" width="786" height="560" loading="lazy" decoding="async">
