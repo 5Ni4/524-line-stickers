@@ -104,3 +104,15 @@
   window.addEventListener("hashchange", openLinkedPreview);
   if (location.hash === "#preview") openPreview(launcher);
 })();
+
+document.addEventListener("click", event => {
+  const link = event.target.closest(":is(#stickers, #emoji) .stamp-product a");
+  const open = document.querySelector(".stamp-product a.is-revealed");
+  if (open && open !== link) open.classList.remove("is-revealed");
+  if (!link || event.detail === 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const touch = event.pointerType === "touch" || matchMedia("(hover: none)").matches;
+  if (touch && link !== open) {
+    event.preventDefault();
+    link.classList.add("is-revealed");
+  }
+});
