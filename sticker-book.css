@@ -211,7 +211,52 @@ body.theme--524 {
   border-bottom: 1px solid #dfdcd0;
   background: #f5efe1;
 }
-#emoji .stamp-product__art { background: #f9f8ee; }
+#emoji .stamp-product a {
+  position: relative;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+}
+#emoji .stamp-product__art {
+  overflow: visible;
+  aspect-ratio: 1.12;
+  border: 0;
+  background: transparent;
+}
+#emoji .stamp-product__mosaic {
+  width: min(86%, 210px);
+  gap: clamp(5px, 1vw, 13px);
+}
+#emoji .stamp-product__mosaic img {
+  filter:
+    drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff)
+    drop-shadow(0 -1px 0 #fff) drop-shadow(0 2px 0 #fff)
+    drop-shadow(0 4px 4px #21342b25);
+  transform: rotate(-4deg);
+}
+#emoji .stamp-product__mosaic img:nth-child(2n) { transform: rotate(4deg); }
+#emoji .stamp-product__body {
+  align-items: center;
+  width: fit-content;
+  max-width: calc(100% - 8px);
+  margin: 0 auto 5px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+}
+@media (hover: hover) and (pointer: fine) {
+  #emoji .stamp-product__body {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0;
+    bottom: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #emoji .stamp-product a:is(:hover, :focus-visible) .stamp-product__body { opacity: 1; }
+}
 .stamp-product .stamp-product__art > img { width: min(76%, 172px); }
 .stamp-product__mosaic { width: min(73%, 162px); gap: 4px; }
 .stamp-product__body {
