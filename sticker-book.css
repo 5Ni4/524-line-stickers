@@ -370,12 +370,38 @@ body.theme--524 {
   text-underline-offset: 4px;
 }
 
-.talk-examples img {
+.talk-phone {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  aspect-ratio: 786 / 1240;
+  overflow: hidden;
+  border: clamp(5px, 1vw, 9px) solid var(--ink);
+  border-radius: clamp(22px, 3vw, 36px);
+  background: #eeece2;
+  box-shadow: 0 5px 0 #263c412b;
+}
+.talk-phone--night { background: #0e2758; }
+.talk-phone::before,
+.talk-phone::after {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  border-radius: 999px;
+  background: var(--ink);
+  transform: translateX(-50%);
+  content: "";
+}
+.talk-phone::before { top: 8px; width: 22%; height: 6px; }
+.talk-phone::after { bottom: 7px; width: 27%; height: 4px; }
+.talk-phone--night::after { background: #dbe6ef; }
+.talk-phone img {
   display: block;
   width: 100%;
   height: auto;
-  border: 1px solid var(--line);
-  border-radius: 8px;
 }
 
 @media (max-width: 720px) {
