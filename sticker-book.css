@@ -368,11 +368,11 @@ body.theme--524 {
 .talk-sticker-link {
   position: absolute;
   z-index: 2;
-  right: 0;
-  bottom: 0;
+  right: -10px;
+  bottom: -18px;
   display: grid;
   place-items: center;
-  width: clamp(60px, 7.5vw, 92px);
+  width: clamp(80px, 9vw, 112px);
   aspect-ratio: 1;
   border-radius: 12px;
   transform: rotate(9deg);
@@ -382,9 +382,9 @@ body.theme--524 {
   height: 100%;
   object-fit: contain;
   filter:
-    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
-    drop-shadow(0 -2px 0 #fff) drop-shadow(0 2px 0 #fff)
-    drop-shadow(0 4px 4px #21342b40);
+    drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 -3px 0 #fff) drop-shadow(0 3px 0 #fff)
+    drop-shadow(0 6px 5px #21342b55);
 }
 @media (hover: hover) {
   .talk-sticker-link:hover { transform: rotate(3deg) scale(1.08); }
