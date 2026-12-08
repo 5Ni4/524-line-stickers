@@ -212,7 +212,9 @@ body.theme--524 {
   background: #f5efe1;
 }
 :is(#stickers, #emoji) .stamp-product a {
+  --name-space: 5rem;
   position: relative;
+  padding-bottom: var(--name-space);
   border: 0;
   border-radius: 14px;
   background: transparent;
@@ -241,7 +243,7 @@ body.theme--524 {
   position: absolute;
   z-index: 1;
   inset-inline: 4px;
-  bottom: 4px;
+  top: calc(100% - var(--name-space) + 12px);
   align-items: center;
   width: fit-content;
   max-width: calc(100% - 8px);
@@ -280,7 +282,6 @@ body.theme--524 {
   gap: 6px;
   padding: 11px 12px 12px;
 }
-.stamp-product__body::after { content: "↗" / ""; flex: none; color: var(--accent-dark); font: 500 15px/1.4 var(--latin); }
 .theme--524 .stamp-product h3 {
   font: 750 clamp(13px, 1.15vw, 15px)/1.58 var(--sans);
   text-wrap: unset;
@@ -313,7 +314,7 @@ body.theme--524 {
 
 @media (hover: hover) {
   .book-nav a:hover, .store-link:hover, .book-footer a:hover,
-  .stamp-product a:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .stamp-product a:hover h3 { text-decoration: none; }
   .stamp-product a:hover { border-color: var(--accent); box-shadow: none; }
 }
 @media (max-width: 900px) {
