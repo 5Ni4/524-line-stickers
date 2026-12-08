@@ -1,0 +1,38 @@
+name: Publish 524 LINE stickers
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/configure-pages@v5
+      - name: Validate the LP
+        run: |
+          node --check sticker-book.js
+          node --check assets/site.js
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import re
+          for page in Path('.').glob('**/*.html'):
+              for value in re.findall(r'(?:src|href)="([^"#]+)"', page.read_text()):
+                  if not value.startswith(('https:', 'http:', 'mailto:')):
+                      assert (page.parent / value.split('?')[0]).exists(), (page, value)
+          PYCODE
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - uses: actions/deploy-pages@v4
+        id: deployment
