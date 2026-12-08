@@ -255,6 +255,9 @@ body.theme--524 {
   opacity: 0;
   pointer-events: none;
 }
+@media (max-width: 480px) {
+  :is(#stickers, #emoji) .stamp-product a { --name-space: 7rem; }
+}
 :is(#stickers, #emoji) .stamp-product__body::before {
   position: absolute;
   bottom: 100%;
